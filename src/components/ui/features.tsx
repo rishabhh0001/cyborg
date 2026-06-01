@@ -1,0 +1,119 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Eye, Shield, Cpu, Wifi, Layers } from "lucide-react";
+
+interface FeatureCardProps {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+  stat?: string;
+  statLabel?: string;
+  gridClass?: string;
+}
+
+function FeatureCard({ icon, title, desc, stat, statLabel, gridClass = "" }: FeatureCardProps) {
+  return (
+    <motion.div
+      whileHover={{ y: -5 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className={`group relative p-6 bg-cyber-dark/40 backdrop-blur-md rounded-xl border border-cyber-green/10 hover:border-cyber-green/40 shadow-2xl flex flex-col justify-between overflow-hidden cursor-pointer ${gridClass} cyber-glow-border-hover`}
+    >
+      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyber-green/30 to-transparent group-hover:via-cyber-green transition-all duration-500" />
+      
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div className="p-3 bg-cyber-green-dark/10 border border-cyber-green/20 rounded-lg text-cyber-green group-hover:bg-cyber-green group-hover:text-cyber-black transition-all duration-300">
+            {icon}
+          </div>
+          <span className="font-mono text-[10px] tracking-widest text-cyber-green opacity-40 group-hover:opacity-100 transition-opacity">
+            SYSTEM_ACTIVE
+          </span>
+        </div>
+
+        <div className="space-y-2">
+          <h3 className="font-mono text-lg font-bold text-cyber-white tracking-wide group-hover:text-cyber-green transition-colors">
+            {title}
+          </h3>
+          <p className="text-sm text-cyber-gray leading-relaxed font-sans">
+            {desc}
+          </p>
+        </div>
+      </div>
+
+      {stat && (
+        <div className="mt-6 pt-4 border-t border-cyber-green/5 font-mono flex items-end justify-between">
+          <div>
+            <div className="text-[10px] text-cyber-gray tracking-wider uppercase">{statLabel || "METRIC"}</div>
+            <div className="text-xl font-bold text-cyber-green cyber-glow">{stat}</div>
+          </div>
+          <div className="text-cyber-green/30 group-hover:text-cyber-green transition-colors">
+            <Layers className="w-4 h-4" />
+          </div>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+export function Features() {
+  return (
+    <section id="features" className="py-24 relative bg-cyber-black overflow-hidden">
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-cyber-green/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        
+        <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <div className="font-mono text-xs text-cyber-green uppercase tracking-widest">
+            // AUGMENTATION MODULES
+          </div>
+          <h2 className="font-mono text-3xl md:text-4xl font-extrabold text-cyber-white tracking-tight">
+            NEXT-GEN <span className="text-cyber-green cyber-glow">HARDWARE MODIFICATIONS</span>
+          </h2>
+          <p className="text-cyber-gray max-w-xl mx-auto text-sm sm:text-base font-sans">
+            Choose from premium enhancements designed to seamlessly fuse with organic biology. Complete compatibility, zero synaptic rejection.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px] md:auto-rows-[280px]">
+          
+          <FeatureCard
+            icon={<Eye className="w-6 h-6" />}
+            title="OPTIC HUD UPGRADE"
+            desc="Surgical-grade retina overlay providing real-time data feeds, thermal vision, hazard tracking, and target scanning seamlessly integrated into your visual cortex."
+            stat="HUD V4.2"
+            statLabel="VERSION"
+            gridClass="md:col-span-2"
+          />
+
+          <FeatureCard
+            icon={<Cpu className="w-6 h-6" />}
+            title="BIO-SYNTH PROCESSOR"
+            desc="Cerebrum co-processor overclocking neural message routing for superhuman focus and rapid computation speeds."
+            stat="0.12ms"
+            statLabel="LATENCY"
+          />
+
+          <FeatureCard
+            icon={<Wifi className="w-6 h-6" />}
+            title="HYPER-BAND LINK"
+            desc="Wireless subdermal node keeping you constantly linked to the neural net with secure peer-to-peer quantum encryption."
+            stat="6.2 Gbps"
+            statLabel="TRANS_RATE"
+          />
+
+          <FeatureCard
+            icon={<Shield className="w-6 h-6" />}
+            title="KINETIC SUBDERMAL ARMOR"
+            desc="Synthetic carbon fiber lattice embedded beneath the dermis. Dampens high-velocity impacts and distributes thermal/kinetic shock across auxiliary muscle groupings."
+            stat="LEVEL VIII"
+            statLabel="ARMORING"
+            gridClass="md:col-span-2"
+          />
+
+        </div>
+      </div>
+    </section>
+  );
+}
