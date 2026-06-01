@@ -12,20 +12,20 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <Cpu className="w-6 h-6 text-cyber-green" />
             <span className="text-sm font-bold tracking-widest text-cyber-white">
-              CYBORG<span className="text-cyber-green">.OS</span>
+              TECHFEST<span className="text-cyber-green">.IITB</span>
             </span>
           </div>
           <p className="max-w-xs font-sans text-cyber-gray leading-relaxed">
-            The global standard for premium cybernetic systems, organ-synthetic fusion, and full-stack neuro-engineering solutions.
+            The annual science and technology festival of the Indian Institute of Technology Bombay. Asia's largest tech forum.
           </p>
         </div>
 
         <div className="space-y-3">
           <div className="text-cyber-white font-bold tracking-wide">SYSTEMS</div>
           <ul className="space-y-2">
-            <li><a href="#core" className="hover:text-cyber-green transition-colors">&gt; CORE_MODULE</a></li>
-            <li><a href="#features" className="hover:text-cyber-green transition-colors">&gt; BIOMETRIC_PATCH</a></li>
-            <li><a href="#terminal" className="hover:text-cyber-green transition-colors">&gt; TERMINAL_CONSOLE</a></li>
+            <li><a href="#core" className="hover:text-cyber-green transition-colors">&gt; CORE_PORTAL</a></li>
+            <li><a href="#events" className="hover:text-cyber-green transition-colors">&gt; EVENT_SECTORS</a></li>
+            <li><a href="#terminal" className="hover:text-cyber-green transition-colors">&gt; TERMINAL_SHELL</a></li>
           </ul>
         </div>
 
@@ -48,11 +48,11 @@ export function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-cyber-green/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px]">
-        <div>© 2026 CYBORG.OS // INC. ALL PROTOCOLS ENFORCED.</div>
+        <div>© 2026 IIT BOMBAY TECHFEST // ALL RIGHTS RESERVED.</div>
         <div className="flex gap-4">
-          <span className="text-cyber-green">SYS_STATUS: 100% OPERATIONAL</span>
+          <span className="text-cyber-green">PORT_STATUS: 100% OPERATIONAL</span>
           <span className="opacity-40">|</span>
-          <span>LATENCY: 0.12ms</span>
+          <span>CAMPUS SERVER ACTIVE</span>
         </div>
       </div>
     </footer>

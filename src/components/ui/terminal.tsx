@@ -5,8 +5,8 @@ import { Terminal as TermIcon } from "lucide-react";
 
 export function TerminalConsole() {
   const [history, setHistory] = useState<string[]>([
-    "Cyborg Neural Bridge V4.8.0. Booting complete.",
-    "Type 'help' to see list of valid cybernetic terminal commands."
+    "IIT Bombay Techfest Core Terminal v4.8. Booting complete.",
+    "Type 'help' to see active deck commands."
   ]);
   const [input, setInput] = useState("");
   const terminalEndRef = useRef<HTMLDivElement>(null);
@@ -22,28 +22,36 @@ export function TerminalConsole() {
       case "help":
         response = [
           "Available terminal commands:",
-          "  help           - Display active deck protocols.",
-          "  sysinfo        - Fetch physical chassis hardware statistics.",
-          "  neuro-upgrade  - Initiate cortical node calibration sequence.",
-          "  clear          - Flush active terminal buffer memory."
+          "  help     - List portal commands.",
+          "  sysinfo  - Fetch Techfest core servers diagnostic matrix.",
+          "  schedule - Print main schedule details for Day 1-3.",
+          "  register - Simulate a secure attendee pass generation.",
+          "  clear    - Clear console logs."
         ];
         break;
       case "sysinfo":
         response = [
           "---------------------------------------------",
-          "CHASSIS ID: CX-8890-ALPHA",
-          "CPU MODEL : Neuro-Synthetic Core V9 @ 4.80GHz",
-          "MEMORY    : 128TB Synaptic Cache RAM",
-          "REFLEX LATENCY : 0.12ms (Superhuman Tier)",
-          "SHIELD COMPATIBILITY: 98.4% stable",
+          "CORE HOSTNAME: TF-IITB-MAIN",
+          "STATUS       : Online // 100% stable",
+          "DATABASE LINK: IITB Neural Cloud Cluster",
+          "ENCRYPTION   : SHA-512 Quantum Shielded",
           "---------------------------------------------"
         ];
         break;
-      case "neuro-upgrade":
+      case "schedule":
         response = [
-          "Initiating core firmware download...",
-          "[SYS] Calibrating auxiliary receptors...",
-          "[SUCCESS] Cognitive capacity expanded by 12."
+          "IIT Bombay Techfest Schedule Matrix:",
+          "  DAY 1: Robowars Prelims // Cybersecurity Keynote // Space Tech Expo",
+          "  DAY 2: International Coding Contest // Humanoid Demos // DJ Night",
+          "  DAY 3: Robowars Finals // Quantum Labs // Drone Light Show Finale"
+        ];
+        break;
+      case "register":
+        response = [
+          "Generating token key path...",
+          "[SYS] Processing virtual ticket request...",
+          "[SUCCESS] Virtual Ticket Registered: TF-2026-IITB."
         ];
         break;
       case "clear":
@@ -74,14 +82,14 @@ export function TerminalConsole() {
             INTERACTIVE <span className="text-cyber-green cyber-glow">SYSTEM TERMINAL</span>
           </h2>
           <p className="text-cyber-gray max-w-lg mx-auto text-sm font-sans">
-            Directly interface with the neural core software. Execute protocols, optimize synapses, and monitor telemetry.
+            Directly interface with the Techfest network. Query the schedule, check core systems status, and register passes.
           </p>
         </div>
 
         <div className="w-full bg-cyber-dark border border-cyber-green/30 rounded-lg overflow-hidden cyber-glow-border shadow-2xl flex flex-col font-mono text-xs md:text-sm">
           <div className="flex items-center gap-2 px-4 py-3 bg-cyber-black border-b border-cyber-green/20">
             <TermIcon className="w-4 h-4 text-cyber-green animate-pulse" />
-            <span className="text-cyber-gray font-bold">root@cyborg-deck:~</span>
+            <span className="text-cyber-gray font-bold">root@techfest-core:~</span>
           </div>
 
           <div className="h-64 overflow-y-auto p-6 space-y-2 text-cyber-green bg-cyber-black/90 flex flex-col">

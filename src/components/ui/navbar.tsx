@@ -21,8 +21,8 @@ export function Navbar() {
   ░ ░  ░     ░   ░        ░░   ░  ▒ ░ ░       ░ ░  ░ 
     ░        ░  ░░ ░           ░      ░ ░       ░    
   ░              ░                              ░    
-      CYBORG.OS v4.8 // SYSTEM ONLINE
-      Reflex Latency: 0.12ms // Direct link established.
+      IITB TECHFEST // PORT ONLINE
+      Asia's Largest Science & Technology Festival.
       `,
       "color: #00ff66; font-family: monospace; font-weight: bold;"
     );
@@ -50,15 +50,15 @@ export function Navbar() {
             <div className="absolute inset-0 bg-cyber-green/40 blur-md rounded-full group-hover:opacity-100 opacity-50 transition-opacity" />
           </div>
           <span className="font-mono text-xl font-bold tracking-widest text-cyber-white">
-            CYBORG<span className="text-cyber-green cyber-glow">.OS</span>
+            TECHFEST<span className="text-cyber-green cyber-glow">.IITB</span>
           </span>
         </div>
 
         <div className="hidden md:flex items-center gap-8 font-mono text-sm tracking-wide">
-          {["CORE", "NEURAL-NET", "FEATURES", "TERMINAL"].map((item) => (
+          {["CORE", "COMPETITIONS", "WORKSHOPS", "EXHIBITIONS", "TERMINAL"].map((item) => (
             <a
               key={item}
-              href={`#${item.toLowerCase()}`}
+              href={`#${item.toLowerCase() === "competitions" || item.toLowerCase() === "workshops" || item.toLowerCase() === "exhibitions" ? "events" : item.toLowerCase()}`}
               className="text-cyber-gray hover:text-cyber-green transition-colors relative py-2 group"
             >
               {item}
@@ -73,11 +73,11 @@ export function Navbar() {
             className="flex items-center gap-2 font-mono text-xs text-cyber-green px-4 py-2 border border-cyber-green/30 rounded-md hover:bg-cyber-green/10 transition-all duration-300"
           >
             <Terminal className="w-4 h-4" />
-            SYSTEM_LOGS
+            SYS_SHELL
           </a>
           <button className="relative group px-5 py-2.5 bg-cyber-green text-cyber-black font-mono text-sm font-bold rounded-md overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,102,0.6)]">
             <span className="relative z-10 flex items-center gap-1">
-              CONNECT NODE <ArrowUpRight className="w-4 h-4" />
+              GET TICKET <ArrowUpRight className="w-4 h-4" />
             </span>
             <div className="absolute inset-0 bg-cyber-green-glow opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </button>
@@ -101,10 +101,10 @@ export function Navbar() {
             className="md:hidden bg-cyber-black/95 backdrop-blur-lg border-b border-cyber-green/20"
           >
             <div className="px-6 py-6 flex flex-col gap-6 font-mono">
-              {["CORE", "NEURAL-NET", "FEATURES", "TERMINAL"].map((item) => (
+              {["CORE", "COMPETITIONS", "WORKSHOPS", "EXHIBITIONS", "TERMINAL"].map((item) => (
                 <a
                   key={item}
-                  href={`#${item.toLowerCase()}`}
+                  href={`#${item.toLowerCase() === "competitions" || item.toLowerCase() === "workshops" || item.toLowerCase() === "exhibitions" ? "events" : item.toLowerCase()}`}
                   onClick={() => setIsOpen(false)}
                   className="text-lg text-cyber-gray hover:text-cyber-green transition-colors"
                 >
@@ -119,13 +119,13 @@ export function Navbar() {
                   className="flex items-center justify-center gap-2 font-mono text-sm text-cyber-green px-4 py-3 border border-cyber-green/30 rounded-md bg-cyber-green/5"
                 >
                   <Terminal className="w-4 h-4" />
-                  SYSTEM_LOGS
+                  SYS_SHELL
                 </a>
                 <button
                   onClick={() => setIsOpen(false)}
                   className="w-full py-3 bg-cyber-green text-cyber-black font-mono font-bold rounded-md flex items-center justify-center gap-2"
                 >
-                  CONNECT NODE <ArrowUpRight className="w-4 h-4" />
+                  GET TICKET <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
             </div>

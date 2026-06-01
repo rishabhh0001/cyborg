@@ -28,7 +28,7 @@ function FeatureCard({ icon, title, desc, stat, statLabel, gridClass = "" }: Fea
             {icon}
           </div>
           <span className="font-mono text-[10px] tracking-widest text-cyber-green opacity-40 group-hover:opacity-100 transition-opacity">
-            SYSTEM_ACTIVE
+            TRACK_ACTIVE
           </span>
         </div>
 
@@ -59,20 +59,20 @@ function FeatureCard({ icon, title, desc, stat, statLabel, gridClass = "" }: Fea
 
 export function Features() {
   return (
-    <section id="features" className="py-24 relative bg-cyber-black overflow-hidden">
+    <section id="events" className="py-24 relative bg-cyber-black overflow-hidden">
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-cyber-green/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
           <div className="font-mono text-xs text-cyber-green uppercase tracking-widest">
-            // AUGMENTATION MODULES
+            // CORE EVENT SECTIONS
           </div>
           <h2 className="font-mono text-3xl md:text-4xl font-extrabold text-cyber-white tracking-tight">
-            NEXT-GEN <span className="text-cyber-green cyber-glow">HARDWARE MODIFICATIONS</span>
+            FESTIVAL <span className="text-cyber-green cyber-glow">MAJOR TRACKS</span>
           </h2>
           <p className="text-cyber-gray max-w-xl mx-auto text-sm sm:text-base font-sans">
-            Choose from premium enhancements designed to seamlessly fuse with organic biology. Complete compatibility, zero synaptic rejection.
+            Dive into complex hardware contests, expert hands-on workshops, and mind-expanding exhibitions from international teams.
           </p>
         </div>
 
@@ -80,35 +80,35 @@ export function Features() {
           
           <FeatureCard
             icon={<Eye className="w-6 h-6" />}
-            title="OPTIC HUD UPGRADE"
-            desc="Surgical-grade retina overlay providing real-time data feeds, thermal vision, hazard tracking, and target scanning seamlessly integrated into your visual cortex."
-            stat="HUD V4.2"
-            statLabel="VERSION"
+            title="INTERNATIONAL EXHIBITIONS"
+            desc="Explore cutting-edge innovations in space exploration, defense machinery, advanced robotics, and humanoid artificial intelligence from research teams globally."
+            stat="20+ NATIONS"
+            statLabel="EXHIBITORS"
             gridClass="md:col-span-2"
           />
 
           <FeatureCard
             icon={<Cpu className="w-6 h-6" />}
-            title="BIO-SYNTH PROCESSOR"
-            desc="Cerebrum co-processor overclocking neural message routing for superhuman focus and rapid computation speeds."
-            stat="0.12ms"
-            statLabel="LATENCY"
+            title="TECHFEST ROBOWARS"
+            desc="Behold massive steel combatants battle inside India's largest armored combat cage. 60kg machines fighting to final annihilation."
+            stat="₹1,000,000"
+            statLabel="ROBO_POOL"
           />
 
           <FeatureCard
             icon={<Wifi className="w-6 h-6" />}
-            title="HYPER-BAND LINK"
-            desc="Wireless subdermal node keeping you constantly linked to the neural net with secure peer-to-peer quantum encryption."
-            stat="6.2 Gbps"
-            statLabel="TRANS_RATE"
+            title="HANDS-ON WORKSHOPS"
+            desc="Upgrade your knowledge with direct labs led by industry masters. Deep dives in Cybersecurity, Quantum Mechanics, and Deep Neural Networks."
+            stat="40+ SESSIONS"
+            statLabel="WORKSHOPS"
           />
 
           <FeatureCard
             icon={<Shield className="w-6 h-6" />}
-            title="KINETIC SUBDERMAL ARMOR"
-            desc="Synthetic carbon fiber lattice embedded beneath the dermis. Dampens high-velocity impacts and distributes thermal/kinetic shock across auxiliary muscle groupings."
-            stat="LEVEL VIII"
-            statLabel="ARMORING"
+            title="COMPETITIONS & HACKATHONS"
+            desc="Put your logic to the ultimate test. Take part in the International Coding Contest, autonomous drone racing, aerospace design battles, and global finance summits."
+            stat="15+ SECTORS"
+            statLabel="CONTESIS"
             gridClass="md:col-span-2"
           />
 
