@@ -13,6 +13,10 @@
   --font-mono: var(--font-geist-mono), monospace;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --background: #050505;
   --foreground: #f5f5f5;

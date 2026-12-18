@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Terminal as TermIcon } from "lucide-react";
+import { motion } from "framer-motion";
 
 export function TerminalConsole() {
   const [history, setHistory] = useState<string[]>([
@@ -10,6 +11,8 @@ export function TerminalConsole() {
   ]);
   const [input, setInput] = useState("");
   const terminalEndRef = useRef<HTMLDivElement>(null);
+
+  const isMounted = useRef(false);
 
   const handleCommand = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,6 +71,10 @@ export function TerminalConsole() {
   };
 
   useEffect(() => {
+    if (!isMounted.current) {
+      isMounted.current = true;
+      return;
+    }
     terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history]);
 
@@ -86,7 +93,13 @@ export function TerminalConsole() {
           </p>
         </div>
 
-        <div className="w-full bg-cyber-dark border border-cyber-green/30 rounded-lg overflow-hidden cyber-glow-border shadow-2xl flex flex-col font-mono text-xs md:text-sm">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="w-full bg-cyber-dark border border-cyber-green/30 rounded-lg overflow-hidden cyber-glow-border shadow-2xl flex flex-col font-mono text-xs md:text-sm"
+        >
           <div className="flex items-center gap-2 px-4 py-3 bg-cyber-black border-b border-cyber-green/20">
             <TermIcon className="w-4 h-4 text-cyber-green animate-pulse" />
             <span className="text-cyber-gray font-bold">root@techfest-core:~</span>
@@ -109,11 +122,10 @@ export function TerminalConsole() {
               onChange={(e) => setInput(e.target.value)}
               className="flex-1 bg-transparent px-2 py-3 text-cyber-green focus:outline-none placeholder-cyber-green-dark"
               placeholder="enter bios command..."
-              autoFocus
             />
             <button type="submit" className="hidden" />
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

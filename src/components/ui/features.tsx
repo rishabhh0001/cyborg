@@ -16,8 +16,14 @@ interface FeatureCardProps {
 function FeatureCard({ icon, title, desc, stat, statLabel, gridClass = "" }: FeatureCardProps) {
   return (
     <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ 
+        y: { type: "spring", stiffness: 100, damping: 15 },
+        opacity: { duration: 0.5 }
+      }}
       whileHover={{ y: -5 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={`group relative p-6 bg-cyber-dark/40 backdrop-blur-md rounded-xl border border-cyber-green/10 hover:border-cyber-green/40 shadow-2xl flex flex-col justify-between overflow-hidden cursor-pointer ${gridClass} cyber-glow-border-hover`}
     >
       <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyber-green/30 to-transparent group-hover:via-cyber-green transition-all duration-500" />
